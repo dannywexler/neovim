@@ -57,10 +57,13 @@ o.winborder = "bold"
 o.writebackup = false
 vim.o.titlestring = cwd()
 
-
 if vim.fn.executable("nu") == 1 then
     vim.o.shell = "nu"
-elseif WINDOWS then
+    vim.o.shellcmdflag = "-c"
+    vim.o.shellxquote = ""
+end
+
+if WINDOWS then
     vim.o.shell = "powershell"
     vim.o.shellcmdflag = "-nologo -noprofile -ExecutionPolicy RemoteSigned -command"
     vim.o.shellxquote = ""

@@ -8,38 +8,7 @@ tasks:
     aliases: [bs]
     cmds:
       - "echo [SleekVim] Bootstrapping"
-      - task: clean_paths_linux
-      # - task: clean_paths_windows
-      # - task: clone_lazy
       - task: install_all
-
-  clean_paths_linux:
-    aliases: [cpl]
-    platforms: [linux]
-    cmds:
-      - "echo [SleekVim] {{.TASK}}"
-      - rm -rf ~/.cache/nvim
-      - rm -rf ~/.local/share/nvim
-      - rm -rf ~/.local/state/nvim
-
-  # clean_paths_windows:
-  #   aliases: [cpw]
-  #   platforms: [windows]
-  #   silent: false
-  #   cmds:
-  #     - "echo [SleekVim] {{.TASK}}"
-  #     - powershell rm {{toSlash .TMP}}/nvim -r -Force
-  #     - powershell rm {{toSlash .LOCALAPPDATA}}/nvim-data -r -Force
-
-  clone_lazy:
-    aliases: [cl]
-    cmds:
-      - "echo [SleekVim] {{.TASK}}"
-      - cmd: git clone --filter=blob:none --single-branch
-          https://github.com/folke/lazy.nvim ~/.local/share/nvim/lazy/lazy.nvim
-        platforms: [linux]
-      # - cmd: git clone --filter=blob:none --single-branch https://github.com/folke/lazy.nvim {{toSlash .LOCALAPPDATA}}/nvim-data/lazy/lazy.nvim
-      #   platforms: [windows]
 
   install_all:
     aliases: [ia]
@@ -47,14 +16,19 @@ tasks:
       - "echo [SleekVim] {{.TASK}}"
       - task: install_plugins
       - task: install_treesitter
-      - task: install_tools
 
   install_plugins:
     aliases: [ip]
     cmds:
-      - "echo [SleekVim] {{.TASK}}"
+      - "echo [SleekVim] installing all plugins"
       - task: nvim_cmd
         vars: {CMD: "Lazy! install"}
+      - "echo [SleekVim] restoring lazy-lock.json"
+      - "git restore lazy-lock.json"
+      - "echo [SleekVim] restoring all plugins"
+      - task: nvim_cmd
+        vars: {CMD: "Lazy! restore"}
+      - "echo [SleekVim] installed and restored all plugins"
 
   install_treesitter:
     aliases: [its]
@@ -63,20 +37,12 @@ tasks:
       - task: nvim_cmd
         vars: {CMD: "TSInstallSync"}
 
-  install_tools:
-    aliases: [it]
-    cmds:
-      - "echo [SleekVim] {{.TASK}}"
-      - task: nvim_cmd
-        vars: {CMD: "MasonToolsUpdateSync"}
-
   update_all:
     aliases: [ua]
     cmds:
       - "echo [SleekVim] {{.TASK}}"
       - task: update_plugins
       - task: update_treesitter
-      - task: update_tools
 
   update_plugins:
     aliases: [up]
@@ -92,12 +58,6 @@ tasks:
       - task: nvim_cmd
         vars: {CMD: "TSUpdateSync"}
 
-  update_tools:
-    aliases: [ut]
-    cmds:
-      - "echo [SleekVim] {{.TASK}}"
-      - task: nvim_cmd
-        vars: {CMD: "MasonToolsUpdateSync"}
 
   nvim_cmd:
     silent: true

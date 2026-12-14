@@ -73,52 +73,14 @@ return {
             }
         }))
 
-        table.insert(lazy_specs, PLUG("WhoIsSethDaniel/mason-tool-installer.nvim", {
-            cmd = {
-                "MasonToolsInstallSync",
-                "MasonToolsUpdateSync",
-                "MasonToolsClean"
-            },
-            dependencies = {
-                PLUG("mason-org/mason-lspconfig.nvim", {
-                    dependencies = {
-                        PLUG("mason-org/mason.nvim", {
-                            cmd = "Mason",
-                            opts = {
-                                max_concurrent_installers = 1,
-                                ui = {
-                                    border = "rounded",
-                                    height = 0.95,
-                                    icons = {
-                                        package_installed = "✓",
-                                        package_pending = "➜",
-                                        package_uninstalled = "✗",
-                                    },
-                                    width = 0.95
-                                },
-                            }
-                        }),
-                        PLUG("neovim/nvim-lspconfig", {
-                            cmd = { "LspInfo" },
-                            config = function()
-                                for lsp_name, lsp_opts in pairs(enabled_lsps) do
-                                    vim.lsp.enable(lsp_name)
-                                    vim.lsp.config(lsp_name, lsp_opts)
-                                end
-                            end,
-                        })
-                    },
-                    opts = { automatic_enable = false },
-                    ft = enabled_lsp_filetypes,
-                }),
-            },
-            opts = {
-                auto_update = false,
-                run_on_start = false,
-                start_delay = 5000,
-                debounce_hours = 24,
-                ensure_installed = enabled_tools,
-            }
+        table.insert(lazy_specs, PLUG("neovim/nvim-lspconfig", {
+            ft = enabled_lsp_filetypes,
+            config = function()
+                for lsp_name, lsp_opts in pairs(enabled_lsps) do
+                    vim.lsp.enable(lsp_name)
+                    vim.lsp.config(lsp_name, lsp_opts)
+                end
+            end,
         }))
 
         return lazy_specs

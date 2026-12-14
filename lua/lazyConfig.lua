@@ -1,5 +1,6 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
+    print("Cloning lazy.nvim")
     vim.fn.system({
         "git",
         "clone",
@@ -8,6 +9,7 @@ if not vim.loop.fs_stat(lazypath) then
         "https://github.com/folke/lazy.nvim.git",
         lazypath,
     })
+    print("Cloned lazy.nvim")
 end
 vim.opt.runtimepath:prepend(lazypath)
 
